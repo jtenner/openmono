@@ -222,7 +222,7 @@ OpenMono Kinky has the same features as OpenMono, without `cv01` to `cv04`.
 
 ## Version history
 
-### 1.001-monolisa (2026-12)
+### 1.001-liga.1 (2026-12)
 
 Fork of OpenMono extending `calt` to cover all MonoLisa coding ligatures (72)
 and whitespace/spacing ligatures (74) across all 184 styles (OpenMono,
