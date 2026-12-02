@@ -222,6 +222,43 @@ OpenMono Kinky has the same features as OpenMono, without `cv01` to `cv04`.
 
 ## Version history
 
+### 1.001-monolisa (2026-12)
+
+Fork of OpenMono extending `calt` to cover all MonoLisa coding ligatures (72)
+and whitespace/spacing ligatures (74) across all 184 styles (OpenMono,
+OpenMono Nerd, and OpenMono Kinky; TTF and WOFF2), plus extra JS/TS/Python/
+Ruby/Rust/template/string-starter ligatures and `0xFF`/`1920x1080` multiply.
+
+- Promoted Iosevka's native `dlig` ligatures into `calt` while keeping
+  OpenMono's triple-line `===`, `!==`, `!===` and markdown checkboxes
+  (`- [ ]`, `- [x]`). This enables `<<`, `>>`, `<<<`, `>>>`, `<<=`, `>>=`,
+  `>>>=`, `++`, `--`, `##`, `-<`, `-<<`, `>-`, `>>-`, `=<<`, `|=`, `||=`,
+  `<~`, `~>`, `<~>`, `<~~`, `~~>`, `~~`, `{|`, `|}`, `[|`, `|]`, `.=`, `..<`,
+  `..=`, `&>>`, and fully joined `>->`, `<-<`, `>=>`, `<=<`.
+- Added `/=`, `/==`, and `=/=` slashed-equals ligatures using the font's native
+  slashed-equals glyphs (`HSKL`/`dlig`).
+- Added remaining MonoLisa coding ligatures (`#_`, `#_(`, `&=`, `&^`, `&^=`,
+  `&>`, `>&-`, `<&-`, `~@`, `~=`, `~-`, `-~`) and whitespace/spacing ligatures
+  (triple quotes, `**`, `***`, `-=`, `+=`, `%=`, `?=`, `^=`, `#:`, `#!`, `#?`,
+  `#=`, `&&`, `>&`, `<&`, `$(`, `$>`, `<$`, `<$>`, `<+`, `+>`, `<+>`, `<(`,
+  `>(`, `%%`) with italic-aware, collision-safe horizontal and vertical
+  alignment.
+- Added extra JS/TS/Python/Ruby/Rust/template ligatures: `??=`, `&&=`, `**=`,
+  `//=`, `=~`, `!~`, `#[`, `#![`, `::<`, `#{`, `#(`, `<?`, `?>`, `<%`, `%>`,
+  `<#`, `#>`, `{{`, `}}`, `[[`, `]]`, and Markdown `- [-]` checkbox.
+- Added `${`, `$[`, and string-starter ligatures across C#, Python, Rust,
+  C/C++, Scala, Swift, and Objective-C (`@"`, `$"`, `$@"`, `@$"`, `$$"`, `#"`,
+  `r#"`, `b"`, `r"`, `f"`, `u"`, `t"`, `c"`, `s"`, `L"`, `U"`, `R"`, `F"`,
+  `B"`, `fr"`, `rf"`, `br"`, `rb"`, `tr"`, `rt"`, `cr"`, `u8"`, `LR"`, `uR"`,
+  `UR"`, single-quote variants, and triple-quote-prefixed forms such as `f"""`
+  and `$"""`), guarded against closing quotes (`"b"`, `"$@"`) and identifier
+  endings (`foo_b"`).
+- Enabled `0xFF` and `1920x1080` (`x` -> `×`) by default in `calt` (with
+  identifier backtrack guards so `v1x2` and `foo0x1` stay plain) and also
+  exposed under `ss13`.
+- Generated via `scripts/add_monolisa_ligatures.py` and verified across all
+  184 TTF + WOFF2 pairs via `scripts/verify_ligatures.py`.
+
 ### 1.001 (2026-11)
 
 - The OpenCode logo at U+10C0DE, in every style of OpenMono, OpenMono Nerd

@@ -225,9 +225,23 @@ For an italic, add `Italic` to the name: `OpenMono-Italic`,
 Ligatures are in `calt`, so most editors and browsers show them by default.
 A ligature takes the same number of cells as the characters you type.
 
-Of the 55, 41 draw a new shape. The other 14 keep their characters and move
-them so that they read as one sign: `||` `|||` `*/` `::` `:::` `:=` `=:` `:-`
-`:+` `<:` `:>` `<*` `*>` `<*>`.
+This fork extends OpenMono's original 55 ligatures to cover the complete
+MonoLisa ligature set (72 coding ligatures and 74 whitespace/spacing ligatures)
+plus additional JS/TS/Python/Ruby/Rust/template ligatures (`??=`, `&&=`, `**=`,
+`//=`, `=~`, `!~`, `#[`, `#![`, `::<`, `#{`, `#(`, `<?`, `?>`, `<%`, `%>`,
+`<#`, `#>`, `{{`, `}}`, `[[`, `]]`, `${`, `$[`, `- [-]`, `0xFF` / `1920x1080`
+→ `×`, and string-starter prefixes for C#/Python/Rust/C++/Scala/Swift such as
+`@"`, `$"`, `$@"`, `@$"`, `$$"`, `#"`, `r#"`, `b"`, `r"`, `f"`, `u"`, `t"`,
+`c"`, `s"`, `fr"`, `br"`, `u8"`, `L"`, `R"`, etc.) across all 184 styles (`OpenMono`, `OpenMono Nerd`, and `OpenMono Kinky`).
+OpenMono's triple-line `===`, `!==`, `!===` and markdown checkboxes (`- [ ]`,
+`- [x]`) are preserved.
+
+To re-run the patcher or verify all 184 TTF/WOFF2 pairs:
+
+```bash
+uv run --with fonttools --with uharfbuzz --with brotli python3 scripts/add_monolisa_ligatures.py --fonts-dir fonts
+uv run --with fonttools --with uharfbuzz --with brotli python3 scripts/verify_ligatures.py
+```
 
 | Group | Ligatures |
 |-|-|
